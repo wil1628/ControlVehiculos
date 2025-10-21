@@ -36,17 +36,18 @@
 
     Protected Sub gvPropietarios_RowUpdating(sender As Object, e As GridViewUpdateEventArgs)
 
-        Dim idPropietario As Integer = Convert.ToInt32(gvPropietarios.DataKeys(e.RowIndex).Values)
-        Dim propietario As New Propietario With {
-            .Nombre = e.NewValues("Nombre"),
-            .Apellido1 = e.NewValues("Apellido1"),
-            .Apellido2 = e.NewValues("Apellido2"),
-            .FechaNacimiento1 = e.NewValues("FechaNacimiento"),
-            .Nacionalidad = e.NewValues("Nacionalidad"),
+        Dim idPropietario As Integer = Convert.ToInt32(gvPropietarios.DataKeys(e.RowIndex).Value)
+        Dim propietario As Propietario = New Propietario With {
+            .Nombre = e.NewValues("Nombre").ToString(),
+            .Apellido1 = e.NewValues("Apellido1").ToString(),
+            .Apellido2 = e.NewValues("Apellido2").ToString(),
+            .FechaNacimiento1 = e.NewValues("FechaNacimiento").ToString(),
+            .Nacionalidad = e.NewValues("Nacionalidad").ToString(),
             .IdPropietario = idPropietario
         }
 
         db.update(propietario)
+
         gvPropietarios.DataBind()
         e.Cancel = True
         gvPropietarios.EditIndex = -1
@@ -89,6 +90,35 @@
         End If
 
         gvPropietarios.DataBind()
+
+    End Sub
+
+    Protected Sub btnActualizar_Click(sender As Object, e As EventArgs)
+
+        Dim propietario As New Propietario With {
+            .Nombre = txtNombre.Text,
+            .Apellido1 = txtApellido1.Text,
+            .Apellido2 = txtApellido2.Text,
+            .FechaNacimiento1 = txtFechaNac.Text,
+            .Nacionalidad = txtNacionalidad.Text,
+            .IdPropietario = editando.Value()
+        }
+
+        db.update(propietario)
+        gvPropietarios.DataBind()
+        gvPropietarios.EditIndex = -1
+        ' Limpiar los campos de texto
+        txtNombre.Text = ""
+        txtApellido1.Text = ""
+        txtApellido2.Text = ""
+        txtFechaNac.Text = ""
+        txtNacionalidad.Text = ""
+
+    End Sub
+
+    Protected Sub btnVehiculos_Click(sender As Object, e As EventArgs)
+
+        Response.Redirect("FormVehiculo.aspx")
 
     End Sub
 End Class
