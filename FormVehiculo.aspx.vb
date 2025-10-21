@@ -77,9 +77,6 @@ Public Class FormVehiculo
         txtAnio.Text = row.Cells(5).Text
         txtColor.Text = row.Cells(6).Text
 
-        ' Si estás mostrando el nombre del propietario en lugar del ID:
-        ' No puedes asignar directamente el texto al SelectedValue
-        ' Debes buscar el valor correspondiente en el DropDownList
 
         Dim nombreCompleto As String = row.Cells(7).Text
         Dim item As ListItem = dlPropietario.Items.FindByText(nombreCompleto)
